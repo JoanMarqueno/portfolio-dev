@@ -1,5 +1,11 @@
 ---
-import "@fontsource-variable/onest";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "../styles/global.css";
 
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -28,7 +34,7 @@ const personId = `${siteUrl.toString()}#person`;
 const websiteId = `${siteUrl.toString()}#website`;
 
 const personDescription =
-  "Developer Python con 3+ años en plataforma IDP enterprise: +30 clientes, +1M documentos. Agentes con tool calling, RabbitMQ, KEDA, LangChain, Azure OpenAI, Kubernetes y arquitectura hexagonal.";
+  "Ingeniero de software con IA aplicada. Trabaja en todas las capas de una plataforma de procesamiento de documentos: front, APIs, microservicios en Python, modelos propios de visión y clasificación, y despliegue en Kubernetes.";
 
 const sameAs = [
   "https://linkedin.com/in/joanmarqueno",
@@ -58,7 +64,7 @@ const personStructuredData = {
   image: absoluteImage,
   description: personDescription,
   email: "mailto:joan.marquenyo@gmail.com",
-  jobTitle: "Developer · Python & IA Aplicada",
+  jobTitle: "Software Engineer · IA aplicada",
   worksFor: {
     "@type": "Organization",
     name: "Inetum",
@@ -81,7 +87,8 @@ const personStructuredData = {
     "Tool Calling",
     "LangChain",
     "Structured Outputs",
-    "Whisper",
+    "Computer Vision",
+    "ONNX Runtime",
     "Document AI",
     "RAG",
     "Kubernetes",
@@ -163,6 +170,17 @@ const kadoStructuredData = {
       content="UWMNlvAGa7vSqU0wmq9gqM5yyyMOMQs7TWLkDrN6NdI"
     />
 
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (error) {
+        // Without storage the page follows the system theme.
+      }
+    </script>
+
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Joan Marqueño" />
@@ -170,7 +188,7 @@ const kadoStructuredData = {
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#2447d6" />
     <meta name="application-name" content="Joan Marqueño Portfolio" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -200,7 +218,7 @@ const kadoStructuredData = {
     <meta name="twitter:image" content={absoluteImage} />
     <meta name="twitter:creator" content="@joanmarqueno" />
 
-    <meta name="msapplication-TileColor" content="#0f766e" />
+    <meta name="msapplication-TileColor" content="#2447d6" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
 
     <script
@@ -230,52 +248,9 @@ const kadoStructuredData = {
     />
   </head>
 
-  <body class="min-h-screen bg-[var(--page-bg)] text-stone-900 antialiased dark:text-stone-100">
+  <body>
     <Header />
     <slot />
     <Footer />
-    <style is:global>
-      :root {
-        color-scheme: light dark;
-        --page-bg: #f7f4ec;
-        --page-text: #1c1917;
-        --surface: rgba(255, 255, 255, 0.8);
-        --surface-border: rgba(120, 113, 108, 0.22);
-        --accent: #0f766e;
-        --accent-warm: #b45309;
-      }
-
-      html.dark {
-        --page-bg: #020617;
-        --page-text: #f8fafc;
-        --surface: rgba(15, 23, 42, 0.76);
-        --surface-border: rgba(71, 85, 105, 0.35);
-      }
-
-      html {
-        font-family: "Onest Variable", system-ui, sans-serif;
-        scroll-behavior: smooth;
-        background: var(--page-bg);
-      }
-
-      body {
-        color: var(--page-text);
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-        overscroll-behavior: none;
-      }
-
-      ::selection {
-        background: rgba(15, 118, 110, 0.22);
-        color: inherit;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-      }
-    </style>
   </body>
 </html>

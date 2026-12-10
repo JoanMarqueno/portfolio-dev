@@ -1,132 +1,93 @@
 ---
-const personalImageAlt = "Joan Marqueño";
-import Badge from "@/components/Badge.astro";
-import LinkedInIcon from "@/components/icons/LinkedIn.astro";
-import MailIcon from "@/components/icons/Mail.astro";
-import GitHubIcon from "@/components/icons/GitHub.astro";
-import SocialPill from "@/components/SocialPill.astro";
-
-const SPECIALTIES = [
-  "Python",
-  "LangChain",
-  "Kubernetes",
-  "Azure OpenAI",
-  "RabbitMQ · KEDA",
-  "Structured outputs",
-];
-
-const IMPACT_POINTS = [
-  "+20 microservicios Python orquestados por RabbitMQ: OCR, clasificación, extracción GPT, validación, Whisper y más.",
-  "Agentes con tool calling y structured outputs strict mode; HITL cuando la confianza no alcanza el umbral.",
-  "Producción a escala: +30 clientes, +200k docs/mes, KEDA, Redis, observabilidad de costes y fixes reales en Azure OpenAI.",
-];
-
-const SNAPSHOT = [
-  { label: "Clientes", value: "+30 activos" },
-  { label: "Volumen", value: "+200k/mes" },
-  { label: "Procesados", value: "+1M docs" },
-  { label: "Experiencia", value: "3+ años" },
+const FIELDS = [
+  { key: "rol", label: "rol", value: "Software Engineer · IA aplicada" },
+  { key: "desde", label: "desde", value: "2023-06" },
+  { key: "escala", label: "escala", value: "+30 clientes · +200k docs/mes" },
+  { key: "alcance", label: "alcance", value: "front · APIs · servicios · ML · infra" },
+  { key: "despliegue", label: "despliegue", value: "Azure · AWS · on-premise" },
+  { key: "cert", label: "certificación", value: "Azure AI Engineer Associate" },
 ];
 ---
 
-<div class="max-w-3xl">
-  <div class="mb-5 flex flex-wrap items-center gap-4">
-    <img
-      class="size-16 rounded-xl border border-stone-200 object-cover dark:border-slate-800"
-      src="/foto.jpeg"
-      alt={personalImageAlt}
-      width="64"
-      height="64"
-      loading="eager"
-      fetchpriority="high"
-    />
-    <div class="space-y-1.5">
-      <Badge>Abierto a nuevas oportunidades</Badge>
-      <p class="text-sm text-stone-500 dark:text-slate-400">
-        Developer · Python · LLMs · Kubernetes
-      </p>
-    </div>
+<div class="hero wrap">
+  <p class="mono">Software Engineer · IA aplicada · Tarragona</p>
+  <h1>
+    Construyo plataformas de IA <em>de punta a punta</em>: de la interfaz al
+    clúster.
+  </h1>
+  <p class="lede">
+    Soy Joan Marqueño. Desde 2023 trabajo en Inetum en una plataforma que
+    procesa documentos con LLMs, y lo he hecho en
+    <strong>todas sus capas</strong>: front, APIs, microservicios en Python,
+    modelos propios de visión y clasificación, y el despliegue en Kubernetes.
+  </p>
+  <div class="actions">
+    <a class="btn primary" href="#contacto">Hablemos</a>
+    <a class="btn" href="https://www.linkedin.com/in/joanmarqueno" rel="noopener noreferrer">LinkedIn</a>
+    <a class="btn" href="https://github.com/JoanMarqueno" rel="noopener noreferrer">GitHub</a>
   </div>
 
-  <h1
-    class="text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl md:text-5xl dark:text-stone-50"
-  >
-    Python y sistemas LLM en producción
-  </h1>
+  <div class="extract">
+    <figure class="sheet" aria-label="Documento de ejemplo con seis datos recuadrados">
+      <div class="sheet-head mono">
+        <span>perfil-profesional.pdf</span><span>pág. 1 de 1</span>
+      </div>
+      <h2>Joan Marqueño Sureda</h2>
+      <p>
+        <mark class="bx" data-f="rol"><sup>1</sup>Ingeniero de software, IA aplicada</mark>.
+        Trabaja desde <mark class="bx" data-f="desde"><sup>2</sup>junio de 2023</mark> en Inetum,
+        en una plataforma que procesa documentos para
+        <mark class="bx" data-f="escala"><sup>3</sup>más de 30 clientes, unos 200.000 al mes</mark>.
+        Cubre <mark class="bx" data-f="alcance"><sup>4</sup>interfaz, APIs, servicios, modelos e infraestructura</mark>,
+        con despliegues en <mark class="bx" data-f="despliegue"><sup>5</sup>Azure, AWS y on-premise</mark>.
+        Tiene la certificación <mark class="bx" data-f="cert"><sup>6</sup>Azure AI Engineer Associate</mark>.
+      </p>
+      <span class="scan" aria-hidden="true"></span>
+    </figure>
 
-  <p class="mt-5 text-lg leading-8 text-stone-700 dark:text-slate-300">
-    <strong class="font-semibold text-stone-900 dark:text-stone-50">
-      3+ años en plataforma IDP enterprise: +30 clientes, +1M documentos procesados.
-    </strong>
-    {" "}Agentes con tool calling, orquestación event-driven, arquitectura hexagonal en
-    Kubernetes (Azure, AWS y on-premise) y resolución de problemas reales de producción.
-  </p>
+    <div class="flow-arrow" aria-hidden="true">
+      <span class="mono">extracción</span>
+      <svg viewBox="0 0 44 16" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M0 8h40M34 2l7 6-7 6"></path>
+      </svg>
+    </div>
 
-  <ul class="mt-6 space-y-2">
-    {
-      IMPACT_POINTS.map((point) => (
-        <li class="flex gap-3 text-base leading-7 text-stone-700 dark:text-slate-300">
-          <span
-            class="mt-2 size-1.5 shrink-0 rounded-full bg-teal-600 dark:bg-teal-400"
-            aria-hidden="true"
-          />
-          <span>{point}</span>
-        </li>
-      ))
-    }
-  </ul>
-
-  <dl
-    class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4"
-    aria-label="Resumen profesional"
-  >
-    {
-      SNAPSHOT.map(({ label, value }) => (
-        <div class="rounded-xl border border-stone-200 bg-white px-3 py-3 dark:border-slate-800 dark:bg-slate-950">
-          <dt class="text-xs text-stone-500 dark:text-slate-400">{label}</dt>
-          <dd class="mt-1 text-sm font-semibold text-stone-900 dark:text-stone-50">
-            {value}
-          </dd>
-        </div>
-      ))
-    }
-  </dl>
-
-  <p
-    class="mt-6 inline-flex rounded-lg border border-amber-200/80 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-100"
-  >
-    Microsoft Certified: Azure AI Engineer Associate
-  </p>
-
-  <ul class="mt-6 flex flex-wrap gap-2" aria-label="Stack principal">
-    {
-      SPECIALTIES.map((specialty) => (
-        <li class="rounded-full border border-stone-200 bg-white px-3 py-1 text-sm text-stone-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
-          {specialty}
-        </li>
-      ))
-    }
-  </ul>
-
-  <nav class="mt-8 flex flex-wrap gap-3" aria-label="Acciones principales">
-    <a
-      href="/cv-joan-marqueno.pdf"
-      download
-      class="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
-    >
-      Descargar CV
-    </a>
-    <SocialPill href="mailto:joan.marquenyo@gmail.com">
-      <MailIcon class="size-4" />
-      Email
-    </SocialPill>
-    <SocialPill href="https://linkedin.com/in/joanmarqueno">
-      <LinkedInIcon class="size-4" />
-      LinkedIn
-    </SocialPill>
-    <SocialPill href="https://github.com/JoanMarqueno">
-      <GitHubIcon class="size-4" />
-      GitHub
-    </SocialPill>
-  </nav>
+    <dl class="fields" aria-label="Datos extraídos del documento">
+      <div class="fields-head mono">
+        <span>salida estructurada</span><span>6 campos · 6 validados</span>
+      </div>
+      {
+        FIELDS.map((field, index) => (
+          <div class="field" data-f={field.key}>
+            <dt>
+              <span class="n">{index + 1}</span>
+              <span class="mono">{field.label}</span>
+            </dt>
+            <dd>{field.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
 </div>
+
+<script is:inline>
+  // Hovering a field lights up its box in the sheet, and the other way round.
+  (function () {
+    var items = document.querySelectorAll("[data-f]");
+    function toggle(key, on) {
+      items.forEach(function (el) {
+        if (el.dataset.f === key) el.classList.toggle("on", on);
+      });
+    }
+    items.forEach(function (el) {
+      var key = el.dataset.f;
+      el.addEventListener("mouseenter", function () {
+        toggle(key, true);
+      });
+      el.addEventListener("mouseleave", function () {
+        toggle(key, false);
+      });
+    });
+  })();
+</script>

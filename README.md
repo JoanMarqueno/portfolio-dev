@@ -2,20 +2,20 @@
 
 Source code for my personal portfolio: [joanmarqueno.vercel.app](https://joanmarqueno.vercel.app)
 
-This site is focused on positioning my profile for Full Stack, Backend Python and Applied AI opportunities. It highlights experience in Intelligent Document Processing (IDP), document generation with LLMs, APIs, frontend development and cloud deployment.
+This site presents my work as a software engineer in applied AI across the whole stack: frontend, APIs, Python services, own vision and classification models, on-premise research and Kubernetes deployment.
 
 ## Stack
 
 - Astro
-- Tailwind CSS
+- Plain CSS with design tokens (`src/styles/global.css`)
 - TypeScript
 - Vercel
 
 ## What the site includes
 
-- Clear positioning around Python, TypeScript and Applied AI
-- Recruiter-focused experience and project sections
-- Responsive navigation with mobile menu
+- A hero that shows the profile as an annotated document with its extracted fields
+- One row per layer of the stack, the document pipeline and six production cases
+- Light and dark themes that follow the system, with a manual switch
 - SEO improvements with canonical tags, sitemap, robots and structured data
 - Project highlights including MysticMe and Kado Masajes
 

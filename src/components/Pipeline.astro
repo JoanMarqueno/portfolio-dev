@@ -1,0 +1,59 @@
+---
+const ORCHESTRATION = [
+  "manager de flujos configurables",
+  "mensajería con RabbitMQ",
+  "escalado con KEDA según la cola",
+  "colas dedicadas por cliente",
+];
+
+const STAGES = [
+  { title: "OCR", text: "Texto y estructura de cada página." },
+  {
+    title: "Clasificación",
+    text: "Document Intelligence y un LLM deciden el tipo documental.",
+  },
+  {
+    title: "Extracción",
+    text: "Agente con tool calling (recorte de imagen, búsqueda web) y structured outputs en strict mode, con un esquema por tipo documental.",
+  },
+  {
+    title: "Validación",
+    text: "Validaciones simples y cruzadas sobre los datos extraídos.",
+  },
+  {
+    title: "Revisión humana",
+    text: "Si una validación no supera el umbral de confianza, el documento pasa a una persona.",
+  },
+];
+---
+
+<section id="plataforma">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>El recorrido de un documento</h2>
+      <p>
+        Entra un lote, pasa por los servicios que marca su flujo y sale como
+        datos validados. Más de un millón de documentos han hecho este camino.
+        He trabajado en todas las etapas, dentro de un equipo.
+      </p>
+    </div>
+    <div class="orch mono">
+      {ORCHESTRATION.map((item) => <span>{item}</span>)}
+    </div>
+    <ol class="stages">
+      {
+        STAGES.map((stage, index) => (
+          <li class="stage">
+            <span class="mono">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{stage.title}</h3>
+            <p>{stage.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="support mono">
+      servicios de apoyo: anonimización · transcripción de audio y vídeo ·
+      conversión de formato · RAG sobre la documentación (MVP)
+    </p>
+  </div>
+</section>

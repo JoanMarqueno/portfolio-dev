@@ -1,0 +1,99 @@
+---
+const CASES = [
+  {
+    area: "mensajería",
+    title: "Un trabajo largo que volvía a empezar",
+    problem:
+      "Si procesar un documento tardaba más que el latido de la conexión con RabbitMQ, el broker daba al consumidor por muerto y reencolaba el mensaje. Otro pod lo repetía desde cero.",
+    action:
+      "Localicé la causa: el trabajo y su confirmación corrían en el hilo de red del cliente. Escribí un consumidor que procesa en un hilo aparte y confirma en el de red, activable por configuración.",
+    result:
+      "El bucle se reproduce en una prueba con un trabajo de 30 s y un latido de 5 s. Con el consumidor nuevo desaparece.",
+  },
+  {
+    area: "proveedores LLM",
+    title: "Tres proveedores, una política de reintentos",
+    problem:
+      "Cada SDK reintentaba a su manera y sus reintentos se sumaban a los nuestros. Ante un límite de uso, una llamada podía multiplicarse.",
+    action:
+      "Una política común en la librería de LLM: respeta el Retry-After del proveedor y, si no viene, espera exponencial con jitter. Los reintentos de los SDK quedan a cero.",
+    result:
+      "El mismo comportamiento ante un 429 en Azure OpenAI, Azure Foundry y Amazon Bedrock, con una sola capa de reintentos.",
+  },
+  {
+    area: "front",
+    title: "HTML con datos de otra petición",
+    problem:
+      "Un aviso ya caducado seguía apareciendo unos segundos al recargar. El cliente de caché de datos se creaba una vez por proceso de servidor y todas las peticiones lo compartían.",
+    action:
+      "Lo reproduje con dos renderizados seguidos en servidor y pasé a un cliente por renderizado.",
+    result:
+      "Cada respuesta lleva sus propios datos. Comprobado en la aplicación en marcha, no solo en la prueba.",
+  },
+  {
+    area: "modelos",
+    title: "Firmas, sellos y caras sin GPU",
+    problem:
+      "Había que detectar firmas, sellos y caras en las páginas con un servicio propio que corriera en los mismos nodos de CPU que el resto.",
+    action:
+      "Entrené los detectores de firmas y sellos (RT-DETR), integré uno de caras, los exporté a ONNX y los serví tras una API con versiones de modelo inmutables.",
+    result:
+      "Medido en CPU: unos 540 ms por imagen para sellos, 410 ms para firmas y 250 ms para caras.",
+  },
+  {
+    area: "rendimiento",
+    title: "Qué acelera de verdad un clasificador",
+    problem:
+      "La API de clasificación on-premise iba lenta y había tres sospechosos: la memoria, los ajustes del runtime y el número de pods.",
+    action:
+      "Seis tiradas del mismo lote de 50 documentos, comparando medianas en lugar de casos sueltos.",
+    result:
+      "Ni la memoria ni el runtime movían el tiempo por documento. Mantener los pods calientes bajó el lote de 6,1 a unos 3 minutos.",
+  },
+  {
+    area: "investigación",
+    title: "OCR sin salir del centro de datos",
+    problem:
+      "Para desplegar on-premise hacía falta una alternativa al OCR en la nube que leyera bien castellano, catalán, gallego y euskera.",
+    action:
+      "Un banco de pruebas que compara motores de código abierto con el OCR actual, página a página y sobre documentos reales. Revisé también las licencias.",
+    result:
+      "Una combinación candidata documentada y varios modelos descartados por licencia: algunos excluyen su uso en la Unión Europea.",
+  },
+];
+---
+
+<section id="casos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Seis problemas, de la cola al modelo</h2>
+      <p>Uno por capa. En cada caso: qué pasaba, qué hice y qué cambió.</p>
+    </div>
+    {
+      CASES.map((item, index) => (
+        <article class="case">
+          <div class="case-title">
+            <span class="mono">
+              caso {String(index + 1).padStart(2, "0")} · {item.area}
+            </span>
+            <h3>{item.title}</h3>
+          </div>
+          <dl class="case-body">
+            <div>
+              <dt class="mono">problema</dt>
+              <dd>{item.problem}</dd>
+            </div>
+            <div>
+              <dt class="mono">qué hice</dt>
+              <dd>{item.action}</dd>
+            </div>
+            <div>
+              <dt class="mono">resultado</dt>
+              <dd>{item.result}</dd>
+            </div>
+          </dl>
+        </article>
+      ))
+    }
+  </div>
+</section>

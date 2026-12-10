@@ -1,11 +1,11 @@
 {
-  "name": "Joan Marqueño | Full Stack & AI Engineer",
+  "name": "Joan Marqueño | Software Engineer · IA aplicada",
   "short_name": "Joan Marqueño",
-  "description": "Portfolio de Joan Marqueño, desarrollador full stack con experiencia en Python, TypeScript, LLMs, RAG y arquitectura hexagonal.",
+  "description": "Portfolio de Joan Marqueño, ingeniero de software con IA aplicada: front, APIs, servicios en Python, modelos propios y despliegue.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f4ec",
-  "theme_color": "#0f766e",
+  "background_color": "#f1f3f7",
+  "theme_color": "#2447d6",
   "orientation": "portrait-primary",
   "icons": [
     {
