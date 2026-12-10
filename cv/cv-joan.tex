@@ -1,10 +1,10 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish]{babel}
 \usepackage{hyperref}
 \usepackage{fontawesome5}
-\usepackage[margin=1.55cm, top=1.2cm, bottom=1.3cm]{geometry}
+\usepackage[margin=1.4cm, top=1cm, bottom=0.9cm]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{setspace}
@@ -19,7 +19,7 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\setstretch{1.03}
+\setstretch{1.0}
 
 \titleformat{\section}
     {\large\bfseries}
@@ -28,19 +28,20 @@
     {}
     [\vspace{-0.4em}\rule{\textwidth}{0.5pt}]
 
-\titlespacing*{\section}{0pt}{1.2em}{0.7em}
-\setlist[itemize]{leftmargin=1.15em, topsep=2pt, itemsep=3pt, parsep=0pt, label=\textbullet}
+\titlespacing*{\section}{0pt}{0.8em}{0.42em}
+\setlist[itemize]{leftmargin=1.15em, topsep=0.22em, itemsep=0.22em, parsep=0pt, partopsep=0pt, label=\textbullet}
+\newcommand{\entrygap}{\vspace{0.72em}}
 
 \begin{document}
 
 \noindent
 \begin{minipage}[c]{0.76\textwidth}
 {\LARGE \textbf{JOAN MARQUEÑO SUREDA}}\\[0.2em]
-{\normalsize Developer $\cdot$ Python $\cdot$ LLMs $\cdot$ Agentes $\cdot$ Kubernetes}\\[0.35em]
+{\normalsize Software Engineer $\cdot$ IA aplicada $\cdot$ de la interfaz al clúster}\\[0.35em]
 {\small
 \faEnvelope\ \href{mailto:joan.marquenyo@gmail.com}{joan.marquenyo@gmail.com} $\cdot$
-\faLinkedin\ \href{https://www.linkedin.com/in/joanmarqueno}{linkedin.com/in/joanmarqueno} $\cdot$
-\faGithub\ \href{https://github.com/JoanMarqueno}{github.com/JoanMarqueno} $\cdot$
+\faLinkedin\ \href{https://www.linkedin.com/in/joanmarqueno}{LinkedIn} $\cdot$
+\faGithub\ \href{https://github.com/JoanMarqueno}{GitHub} $\cdot$
 \faMapMarker\ Tarragona, España
 }
 \end{minipage}%
@@ -50,58 +51,59 @@
 \includegraphics[width=2.35cm]{foto.jpg}
 \end{minipage}
 
-\vspace{0.55em}
+\vspace{0.4em}
 {\footnotesize
-\textbf{Python} $\cdot$ \textbf{TypeScript} $\cdot$ \textbf{LangChain} $\cdot$ \textbf{Azure OpenAI} $\cdot$ \textbf{RabbitMQ} $\cdot$ \textbf{Kubernetes} $\cdot$ \textbf{KEDA} $\cdot$ \textbf{Redis} $\cdot$ \textbf{PostgreSQL} $\cdot$ \textbf{pgvector} $\cdot$ \textbf{Docker} $\cdot$ \textbf{Azure} $\cdot$ \textbf{AWS} $\cdot$ \textbf{Hono} $\cdot$ \textbf{Next.js} $\cdot$ \textbf{Flutter}
+\textbf{Python} $\cdot$ \textbf{TypeScript} $\cdot$ \textbf{FastAPI} $\cdot$ \textbf{Next.js} $\cdot$ \textbf{PyTorch} $\cdot$ \textbf{ONNX} $\cdot$ \textbf{RabbitMQ} $\cdot$ \textbf{Kubernetes} $\cdot$ \textbf{KEDA} $\cdot$ \textbf{Azure} $\cdot$ \textbf{AWS}
 }
 
 \section*{RESUMEN PROFESIONAL}
-Desarrollador especializado en \textbf{Python} y \textbf{sistemas LLM en producción}. \textbf{3+ años} construyendo una plataforma IDP enterprise con \textbf{+30 clientes activos}, \textbf{+1M de documentos procesados} y contratos de hasta \textbf{2M de documentos anuales}. Experiencia real en agentes con tool calling, orquestación event-driven, resolución de problemas de producción y arquitectura hexagonal en Kubernetes (Azure, AWS y on-premise).
+Ingeniero de software de \textbf{IA aplicada}. Desde junio de 2023 trabajo en Inetum en todas las capas de una plataforma que procesa documentos con LLMs: front, APIs, microservicios en \textbf{Python}, modelos propios de visión y clasificación, y despliegue en \textbf{Kubernetes}. \textbf{+30 clientes}, unos \textbf{200.000 documentos al mes} y más de \textbf{un millón} procesados, en Azure, AWS y on-premise.
 
 \section*{EXPERIENCIA}
 
-\textbf{Developer --- Python \& IA Aplicada} \hfill \textit{Jun 2023 -- Actualidad}\\[0.12em]
-\textbf{INETUM} $\cdot$ Tarragona, España $\cdot$ \textit{Proyecto IIM-AI4CS}\\[0.15em]
+\textbf{Developer --- Python e IA aplicada} \hfill \textit{Jun 2023 -- Actualidad}\\[0.12em]
+\textbf{INETUM} $\cdot$ Tarragona, España\\[0.3em]
 \begin{itemize}
-    \item Diseñé e implementé \textbf{+20 microservicios Python} especializados orquestados por un manager de flujos configurables y consumidos vía \textbf{RabbitMQ}: OCR, clasificación con Document Intelligence y LLM, extracción con GPT y tool calling, validación simple y cruzada, anonimización, transcripción multimedia con Whisper y conversión de formato.
-    \item Agente GPT en producción con \textbf{tool calling} (crop de imagen, Bing Grounding vía LangChain) y \textbf{structured outputs} con strict mode y esquemas dinámicos por tipo documental; flujo \textbf{HITL} completo cuando las validaciones no superan el umbral de confianza.
-    \item Resolví problemas reales de producción: token overflow por imágenes acumuladas en historial de agente, timeouts en lotes grandes, race conditions entre pods con distributed locking en \textbf{Redis}, y rate limits de Azure OpenAI con retry exponencial cogiendo el retry-after del header.
-    \item Escalado automático con \textbf{KEDA} basado en profundidad de cola RabbitMQ, tenant isolation con colas y scalers dedicados por cliente, y observabilidad de costes de tokens por proyecto, modelo y servicio con dashboard propio y capping por variable de entorno.
-    \item Plataforma desplegada en \textbf{Azure, AWS y on-premise} con arquitectura hexagonal, \textbf{Kubernetes}, \textbf{Keycloak} y configuración por cliente: \textbf{+30 clientes activos}, \textbf{+200.000 documentos/mes}, contratos de hasta \textbf{2M de documentos anuales}.
-    \item \textbf{RAG} en MVP de gestión documental: chunking semántico con enriquecimiento de keywords y resumen, búsqueda vectorial con Azure AI Search y evaluación con golden datasets.
+    \item Front y APIs del mismo producto: visor y administración (\textbf{Next.js}, React, TypeScript, Drizzle) y API con contrato \textbf{OpenAPI} (Hono, Zod, \textbf{FastAPI}) para los modelos propios y la búsqueda.
+    \item Pipeline \textbf{Python} con manager de flujos y \textbf{RabbitMQ}: OCR, clasificación, extracción con agente, validación, revisión humana, anonimización, transcripción y RAG.
+    \item Modelos propios en CPU: firmas, sellos y caras (\textbf{PyTorch}, \textbf{RT-DETR}, \textbf{ONNX Runtime}) y un clasificador con embeddings de imagen (\textbf{SigLIP 2}) para entornos sin nube.
+    \item On-premise: OCR de código abierto para castellano, catalán, gallego y euskera, con revisión de licencias, y LLMs en GPU propia (\textbf{vLLM}, Ollama, llama.cpp).
+    \item Operación: \textbf{KEDA} y colas por cliente, consumidor de RabbitMQ que no reencola trabajos largos, y reintentos únicos para Azure OpenAI, Foundry y Bedrock. Kubernetes, Helm y Keycloak.
 \end{itemize}
 
-\vspace{0.5em}
-\textbf{Assistant / Store / Multi Store Manager} \hfill \textit{Oct 2017 -- Ago 2022}\\[0.12em]
-\textbf{PANDORA} $\cdot$ Barcelona / Tarragona, España\\[0.15em]
+\entrygap
+\textbf{De Assistant a Multi Store Manager} \hfill \textit{Oct 2017 -- Ago 2022}\\[0.12em]
+\textbf{PANDORA} $\cdot$ Barcelona / Tarragona, España\\[0.3em]
 \begin{itemize}
-    \item Liderazgo de equipos, KPIs y gestión operativa bajo presión --- experiencia hoy aplicada al trabajo con producto y negocio en proyectos de IA enterprise.
+    \item Equipos, objetivos de venta y gestión de varias tiendas. Cinco años respondiendo por un resultado, antes de pasar al software.
 \end{itemize}
 
 \section*{PROYECTOS PERSONALES}
 
 \textbf{MysticMe} --- App móvil publicada en Google Play \hfill \textit{2023 -- Actualidad}\\[0.12em]
 \begin{itemize}
-    \item App de tarot y horóscopo desarrollada end-to-end de forma independiente. \textbf{Flutter} $\cdot$ \textbf{Dart} $\cdot$ \textbf{Supabase} $\cdot$ \textbf{Firebase Crashlytics}. Estrategia de crecimiento con TikTok/CapCut.
+    \item Tarot y horóscopo, de principio a fin: diseño, desarrollo, backend y monitorización de errores. \textbf{Flutter} $\cdot$ \textbf{Supabase} $\cdot$ \textbf{Firebase Crashlytics}.
 \end{itemize}
 
-\vspace{0.45em}
-\textbf{Kado Masajes} --- Web corporativa \hfill \textit{2024}\\[0.12em]
+\entrygap
+\textbf{Kad\={o} Masajes} --- Web para un centro de Tarragona \hfill \textit{2024}\\[0.35em]
 \begin{itemize}
-    \item Web orientada a captación de contactos. \textbf{React} $\cdot$ \textbf{TypeScript} $\cdot$ \textbf{Tailwind CSS} $\cdot$ \textbf{Vite}.
+    \item Web para que el visitante encuentre el tratamiento y reserve. \textbf{React} $\cdot$ \textbf{TypeScript} $\cdot$ \textbf{Tailwind CSS}.
 \end{itemize}
 
 \section*{FORMACIÓN \& CERTIFICACIONES}
 
 \textbf{CFGS Desarrollo de Aplicaciones Multiplataforma} \hfill \textit{2022 -- 2024}\\[0.12em]
-\textit{Institut Francesc Vidal i Barraquer} $\cdot$ Nota: \textbf{9,80} --- Matrícula de Honor\\[0.55em]
+\textit{Institut Francesc Vidal i Barraquer} $\cdot$ Nota: \textbf{9,80} --- Matrícula de Honor
+
+\vspace{0.55em}
 \textbf{Microsoft Certified: Azure AI Engineer Associate} \hfill \textit{Junio 2024}
 
 \section*{SKILLS}
-\textbf{IA \& Agentes:} LLMs, tool calling, structured outputs, HITL, visión multimodal, Whisper, LangChain, Azure OpenAI, Document Intelligence, RAG, pgvector.\\
-\textbf{Backend:} Python, TypeScript, Hono, Zod, OpenAPI/Swagger, RabbitMQ, Redis, Peewee, Drizzle.\\
-\textbf{Cloud \& Infra:} Kubernetes, KEDA, Azure, AWS, on-premise, Docker, Helm, Jenkins, Grafana, Keycloak.\\
-\textbf{Frontend:} Next.js, React, Tailwind CSS, Flutter.\\
+\textbf{IA y modelos:} LLMs, tool calling, RAG, PyTorch, RT-DETR, ONNX Runtime, SigLIP 2, vLLM, PaddleOCR.\\[0.16em]
+\textbf{Backend:} Python, FastAPI, TypeScript, Hono, Zod, OpenAPI, RabbitMQ, Redis, PostgreSQL, LangChain.\\[0.16em]
+\textbf{Frontend:} Next.js, React, Tailwind CSS, Drizzle, Flutter.\\[0.16em]
+\textbf{Cloud e infra:} Kubernetes, Helm, KEDA, Docker, Azure, AWS, on-premise, Jenkins, SonarQube, Keycloak.\\[0.16em]
 \textbf{Idiomas:} Español y catalán nativos $\cdot$ Inglés conversacional.
 
 \end{document}
