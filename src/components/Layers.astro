@@ -1,0 +1,66 @@
+---
+const LAYERS = [
+  {
+    name: "01 · interfaz",
+    title: "Front y administración",
+    text: "La aplicación donde se revisan los documentos (visor, correcciones, revisión humana) y el panel de administración de la plataforma.",
+    tech: "Next.js · React · TypeScript · Tailwind · Drizzle",
+  },
+  {
+    name: "02 · apis",
+    title: "APIs",
+    text: "La API principal, con contrato OpenAPI, y las APIs en Python que sirven los modelos propios y la búsqueda sobre documentos.",
+    tech: "Hono · Zod · OpenAPI · FastAPI",
+  },
+  {
+    name: "03 · servicios",
+    title: "Microservicios y librerías",
+    text: "Los servicios del pipeline (OCR, clasificación, extracción, validación, anonimización) y las librerías que comparten: LLM, colas y almacenamiento.",
+    tech: "Python · RabbitMQ · Redis · PostgreSQL · LangChain",
+  },
+  {
+    name: "04 · modelos",
+    title: "Machine learning propio",
+    text: "Detección de firmas, sellos y caras en documentos, con modelos que entrené y que se sirven en CPU tras una API. Clasificador documental con embeddings de imagen para entornos sin nube.",
+    tech: "PyTorch · RT-DETR · ONNX Runtime · SigLIP 2 · OpenCV",
+  },
+  {
+    name: "05 · investigación",
+    title: "IA on-premise",
+    text: "Qué se puede ejecutar dentro del centro de datos del cliente: rondas de benchmark de motores OCR de código abierto, LLMs servidos en GPU propia y transcripción de audio.",
+    tech: "vLLM · Ollama · llama.cpp · PaddleOCR",
+  },
+  {
+    name: "06 · infraestructura",
+    title: "Despliegue y operación",
+    text: "Despliegues en Kubernetes, escalado por cola, configuración por cliente, pipelines de build y análisis de calidad. También las incidencias de producción.",
+    tech: "Kubernetes · Helm · KEDA · Jenkins · SonarQube · Keycloak",
+  },
+];
+---
+
+<section id="alcance">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>De la interfaz al clúster</h2>
+      <p>
+        En tres años y medio he trabajado en todas las capas de la plataforma.
+        En cada una hay algo concreto que enseñar.
+      </p>
+    </div>
+    <ol class="layers">
+      {
+        LAYERS.map((layer) => (
+          <li class="layer">
+            <span class="layer-name mono">{layer.name}</span>
+            <div class="layer-what">
+              <h3>{layer.title}</h3>
+              <p>{layer.text}</p>
+            </div>
+            <span class="layer-tech mono">{layer.tech}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

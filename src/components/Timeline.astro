@@ -1,0 +1,52 @@
+---
+const ENTRIES = [
+  {
+    when: "2023-06 — hoy",
+    title: "Developer, Python e IA aplicada · Inetum",
+    text: "Plataforma de procesamiento inteligente de documentos: front, APIs, servicios, modelos propios, despliegue y resolución de incidencias.",
+  },
+  {
+    when: "2024-06",
+    title: "Microsoft Certified: Azure AI Engineer Associate",
+    text: "",
+  },
+  {
+    when: "2022 — 2024",
+    title: "CFGS Desarrollo de Aplicaciones Multiplataforma",
+    text: "Institut Francesc Vidal i Barraquer. Nota media 9,80, Matrícula de Honor.",
+  },
+  {
+    when: "2017-10 — 2022-08",
+    title: "De Assistant a Multi Store Manager · Pandora",
+    text: "Equipos, objetivos de venta y gestión de varias tiendas en Barcelona y Tarragona.",
+  },
+];
+---
+
+<section id="trayectoria">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>De dirigir tiendas a operar IA en producción</h2>
+      <p>
+        Llegué al software después de cinco años liderando equipos en retail.
+        De ahí me queda la costumbre de responder por un resultado.
+      </p>
+    </div>
+    <ol class="timeline">
+      {
+        ENTRIES.map((entry) => (
+          <li>
+            <span class="when mono">{entry.when}</span>
+            <div class="what">
+              <h3>{entry.title}</h3>
+              {entry.text && <p>{entry.text}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="langs mono">
+      idiomas: español y catalán nativos · inglés conversacional
+    </p>
+  </div>
+</section>
